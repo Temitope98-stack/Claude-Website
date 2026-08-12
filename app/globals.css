@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Brand palette (placeholder — swap once the Nexora Studio logo file is provided) ---- */
+  --color-ink-950: #05070c;
+  --color-ink-900: #0a0d14;
+  --color-ink-800: #11151f;
+  --color-ink-700: #1a2030;
+  --color-ink-600: #2a3145;
+  --color-ink-500: #454e68;
+  --color-ink-400: #6b7593;
+  --color-ink-300: #9aa2ba;
+  --color-ink-200: #c7cbdb;
+  --color-ink-100: #e7e9f0;
+  --color-ink-50: #f5f6fa;
+
+  --color-paper: #fbfbfd;
+
+  --color-brand-400: #8b8ff8;
+  --color-brand-500: #6a6ef4;
+  --color-brand-600: #5457e0;
+  --color-brand-700: #4143b3;
+
+  --color-accent-400: #4fe3d4;
+  --color-accent-500: #2bd0c0;
+  --color-accent-600: #1fa89b;
+
+  --color-gold-400: #f2c675;
+  --color-gold-500: #e8b34f;
+
+  /* ---- Typography ---- */
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Motion ---- */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Radii ---- */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* ---- Shadows ---- */
+  --shadow-elevated: 0 20px 60px -15px rgb(10 13 20 / 0.35);
+  --shadow-soft: 0 8px 30px -10px rgb(10 13 20 / 0.18);
+
+  --container-8xl: 96rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink-100);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink-900);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-ink-100) 60%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-ink-100) 60%, transparent) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .gradient-brand {
+    background-image: linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500));
+  }
+  .text-gradient-brand {
+    background-image: linear-gradient(135deg, var(--color-brand-400), var(--color-accent-400));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
