@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/hero";
 import { Trust } from "@/components/sections/trust";
 import { ServicesGrid } from "@/components/sections/services-grid";
 import { WhyNexora } from "@/components/sections/why-nexora";
+import { Pricing } from "@/components/sections/pricing";
 import { PortfolioPreview } from "@/components/sections/portfolio-preview";
 import { Testimonials } from "@/components/sections/testimonials";
 import { CtaBanner } from "@/components/sections/cta-banner";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Trust />
       <ServicesGrid />
       <WhyNexora />
+      <Pricing />
       <PortfolioPreview />
       <CtaBanner
         eyebrow="Let's Talk"
